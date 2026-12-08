@@ -1,0 +1,11 @@
+# Raw scan output and local evidence may contain sensitive network details
+*.nmap
+*.gnmap
+*.xml
+*.json
+
+# Local notes and temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
