@@ -35,6 +35,8 @@ No public or third-party systems are targets for this project.
 Nmap-Network-Security/
 ├── README.md
 ├── .gitignore
+├── exercises/
+│   └── 01-nmap-fundamentals.md
 ├── scans/
 │   └── README.md
 └── screenshots/
@@ -42,6 +44,8 @@ Nmap-Network-Security/
 ```
 
 ## Exercises
+
+Completed practical notes: [Nmap Fundamentals — Network Discovery, Port Scanning, and Service Detection](exercises/01-nmap-fundamentals.md). This write-up uses sanitized findings from scans actually performed.
 
 ### 1. Network discovery
 
