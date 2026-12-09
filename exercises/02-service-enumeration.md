@@ -41,6 +41,10 @@ PORT     STATE SERVICE VERSION
 8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.14.7)
 ```
 
+### Screenshot evidence
+
+![Nmap service/version detection result on localhost](../screenshots/03-service-enumeration.png)
+
 ## Interpretation
 
 | Field | Observation | Meaning |
