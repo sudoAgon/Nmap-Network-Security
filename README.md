@@ -17,15 +17,12 @@ The goal is to document how to discover hosts, identify exposed ports, enumerate
 
 ## Lab environment
 
-Record the actual environment used before adding scan results:
-
 | Item | Details |
 |---|---|
 | Attacker machine | Kali Linux |
-| Tool | Nmap |
-| Nmap version | To be recorded |
-| Target | Localhost or an isolated lab VM that I own or have permission to test |
-| Network | To be recorded |
+| Tool | Nmap 7.99 |
+| Target | Localhost (`127.0.0.1`) and authorized local lab systems |
+| Network | Local lab environment |
 
 No public or third-party systems are targets for this project.
 
@@ -36,7 +33,10 @@ Nmap-Network-Security/
 ├── README.md
 ├── .gitignore
 ├── exercises/
-│   └── 01-nmap-fundamentals.md
+│   ├── 01-nmap-fundamentals.md
+│   └── 02-service-enumeration.md
+├── assessments/
+│   └── 01-local-http-service.md
 ├── scans/
 │   └── README.md
 └── screenshots/
@@ -45,79 +45,78 @@ Nmap-Network-Security/
 
 ## Exercises
 
-Completed practical notes: [Nmap Fundamentals — Network Discovery, Port Scanning, and Service Detection](exercises/01-nmap-fundamentals.md). This write-up uses sanitized findings from scans actually performed.
+1. [Nmap Fundamentals — Network Discovery, Port Scanning, and Service Detection](exercises/01-nmap-fundamentals.md)
+2. [Service Enumeration — Identifying a Local HTTP Service](exercises/02-service-enumeration.md)
 
-### 1. Network discovery
+Each exercise records commands actually run, observed output, interpretation, and limitations.
 
-**Purpose:** Identify which hosts are online in an authorized lab subnet.
+## Security assessments
 
-Example command (replace the example subnet with your own lab subnet):
+- [Assessment 01 — Local HTTP Test Service](assessments/01-local-http-service.md)
+
+Assessments distinguish observed evidence from potential risks. An open port or detected service is not automatically a vulnerability.
+
+## Main Nmap techniques
+
+### Network discovery
+
+Identify active hosts within an authorized lab subnet:
 
 ```bash
-nmap -sn 192.168.1.0/24
+nmap -sn <AUTHORIZED_LAB_SUBNET>
 ```
 
-Record the subnet tested, discovered hosts, and how the results were verified. Do not publish public IP addresses or other sensitive network details.
+### Port scanning
 
-### 2. Port scanning
-
-**Purpose:** Determine which TCP ports are open on a lab target.
-
-```bash
-nmap -p- <LAB_TARGET>
-```
-
-For a faster initial check of common ports:
+Check common TCP ports:
 
 ```bash
 nmap <LAB_TARGET>
 ```
 
-### 3. Service and version detection
+Scan all TCP ports when appropriate for the lab scope:
 
-**Purpose:** Identify services listening on discovered open ports.
+```bash
+nmap -p- <LAB_TARGET>
+```
+
+### Service and version detection
 
 ```bash
 nmap -sV -p <PORTS> <LAB_TARGET>
 ```
 
-Document the detected service, version (if available), and why unnecessary exposed services can increase attack surface.
-
-### 4. OS detection
-
-**Purpose:** Attempt to identify the target operating system.
+### OS detection
 
 ```bash
 sudo nmap -O <LAB_TARGET>
 ```
 
-OS detection is an estimate and may be inconclusive, especially when the target filters probes or is behind network address translation.
+OS detection is an estimate and may be inconclusive.
 
-### 5. Vulnerability-script assessment
+### Vulnerability-script assessment
 
-**Purpose:** Use selected Nmap NSE vulnerability scripts against an intentionally vulnerable lab machine that I own or am authorized to test.
-
-Start by reviewing the specific script and its effects. Do not run broad vulnerability scripts against systems without explicit permission. Record the target, script name, output, limitations, and recommended remediation.
+Selected Nmap NSE scripts may be used against intentionally vulnerable lab targets after reviewing what each script does. Do not run broad vulnerability scripts against systems without explicit permission.
 
 ## Findings and evidence
 
-Each completed exercise should include:
+Each completed exercise or assessment should include:
 
 1. Objective and authorized target scope
-2. Exact command used (with sensitive values sanitized)
+2. Exact command used, with sensitive values sanitized
 3. Relevant output or screenshot
 4. Interpretation of the result
-5. Defensive recommendation
+5. Defensive recommendation where appropriate
 6. Limitations or uncertainties
 
-Scan output files belong in `scans/`. Screenshots with sensitive details removed belong in `screenshots/`.
+Sanitized scan output belongs in `scans/`. Screenshots with sensitive details removed belong in `screenshots/`. Do not publish raw output containing private IPs, MAC addresses, hostnames, usernames, or other identifying details.
 
 ## Key concepts
 
 - **Open:** An application is accepting connections on the scanned port.
 - **Closed:** The host is reachable, but no application is listening on that port.
-- **Filtered:** Nmap cannot determine whether the port is open because packet filtering or another network condition prevents a clear response.
-- **Service detection:** Nmap probes open ports to identify the service and, where possible, its version.
+- **Filtered:** Nmap cannot determine whether the port is open because filtering or another network condition prevents a clear response.
+- **Service detection:** Nmap probes ports to identify services and, where possible, versions.
 - **OS detection:** Nmap estimates the operating system from network-stack responses; results are not guaranteed.
 
 ## Responsible use
@@ -126,4 +125,4 @@ Only scan systems you own or have explicit permission to assess. Keep testing wi
 
 ## Learning outcome
 
-This project is intended to demonstrate practical familiarity with Nmap, network reconnaissance, service enumeration, interpreting scan output, and communicating defensive findings. Results will be added only after the corresponding exercises have actually been performed.
+This project demonstrates practical familiarity with Nmap, network reconnaissance, service enumeration, interpreting scan output, and communicating defensive findings. Results are included only after the corresponding exercises have actually been performed.
