@@ -40,7 +40,8 @@ Nmap-Network-Security/
 ├── scans/
 │   └── README.md
 └── screenshots/
-    └── README.md
+    ├── README.md
+    └── 03-service-enumeration.png
 ```
 
 ## Exercises
@@ -110,6 +111,12 @@ Each completed exercise or assessment should include:
 6. Limitations or uncertainties
 
 Sanitized scan output belongs in `scans/`. Screenshots with sensitive details removed belong in `screenshots/`. Do not publish raw output containing private IPs, MAC addresses, hostnames, usernames, or other identifying details.
+
+### Service enumeration evidence
+
+![Nmap service/version detection result on localhost](screenshots/03-service-enumeration.png)
+
+The screenshot shows the successful `-sV` scan of the local Python HTTP test server on TCP port 8000.
 
 ## Key concepts
 
